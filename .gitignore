@@ -1,0 +1,10 @@
+datasets/*/raw/
+*.duckdb
+*.duckdb.wal
+datasets/*/catalog*.json
+datasets/*/ingest_state.json
+datasets/*/quality.md
+work/
+reports/
+evals/history/
+__pycache__/

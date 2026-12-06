@@ -1,0 +1,74 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Write(./work/**)",
+      "Write(./reports/**)",
+      "Edit(./datasets/*/semantic.md)",
+      "Edit(./datasets/*/examples.md)",
+      "Edit(./datasets/*/config.json)",
+      "Write(./datasets/*/quality.md)",
+      "Edit(./datasets/*/quality.md)",
+      "Read(./**)"
+    ],
+    "deny": [
+      "Bash(Invoke-WebRequest *)",
+      "Bash(bitsadmin *)",
+      "Bash(certutil *)",
+      "Bash(cmd *)",
+      "Bash(cmd.exe *)",
+      "Bash(curl *)",
+      "Bash(curl.exe *)",
+      "Bash(ftp *)",
+      "Bash(iwr *)",
+      "Bash(nc *)",
+      "Bash(ncat *)",
+      "Bash(powershell *)",
+      "Bash(pwsh *)",
+      "Bash(rsync *)",
+      "Bash(scp *)",
+      "Bash(sftp *)",
+      "Bash(ssh *)",
+      "Bash(telnet *)",
+      "Bash(wget *)",
+      "Edit(./.claude/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./datasets/*/raw/**)",
+      "Edit(./docs/**)",
+      "Edit(./evals/**)",
+      "Edit(./scripts/**)",
+      "Read(./**/.env)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/**)",
+      "Read(~/.ssh/**)",
+      "WebFetch",
+      "WebSearch",
+      "Write(./.claude/**)",
+      "Write(./CLAUDE.md)",
+      "Write(./datasets/*/raw/**)",
+      "Write(./docs/**)",
+      "Write(./evals/**)",
+      "Write(./scripts/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/guard.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "sandbox": {
+    "enabled": false
+  },
+  "env": {
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "status": "confirmed",
+  "description": "",
+  "timezone": "Europe/London",
+  "csv": {},
+  "file_groups": {},
+  "fixed_width": {},
+  "id_columns": [
+    "ACCT_NO",
+    "CUST_NO",
+    "TXN_ID",
+    "Sort_Code"
+  ],
+  "date_columns": {
+    "Open_Date": "%d-%b-%Y",
+    "Balance_Date": "%d/%m/%Y",
+    "DOB": "%d/%m/%Y",
+    "Join_Date": "%d/%m/%Y",
+    "Txn_Date": "%d/%m/%Y %H:%M"
+  },
+  "numeric_text": [
+    "Closing_Balance",
+    "Amount"
+  ],
+  "measures": {
+    "Closing_Balance": "snapshot",
+    "Amount": "additive"
+  },
+  "units": {
+    "Closing_Balance": "Currency",
+    "Amount": "Currency"
+  },
+  "tables": {
+    "accounts": {
+      "shape": "dimension"
+    },
+    "balances": {
+      "shape": "snapshot"
+    },
+    "customers": {
+      "shape": "dimension"
+    },
+    "transactions": {
+      "shape": "event"
+    }
+  },
+  "pii": [
+    "ACCT_NO",
+    "Sort_Code",
+    "Customer_Name",
+    "Email",
+    "Mobile",
+    "DOB"
+  ],
+  "append_only": [],
+  "questions": [],
+  "confirmed_answers": {
+    "Sort_Code": "UK bank sort code, text identifier (PII), not a date",
+    "file_groups": "balances (12 files) and transactions (12 files) each combined into one table",
+    "measures": "Closing_Balance = snapshot (never summed over time)",
+    "timezone": "Europe/London",
+    "pii": "list confirmed complete",
+    "data_approved_for_claude": true
+  }
+}

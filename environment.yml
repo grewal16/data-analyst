@@ -1,0 +1,14 @@
+name: analyst-agent
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - duckdb==2.0.1
+      - pandas==3.1.1
+      - statsmodels==0.15.0
+      - matplotlib==3.11.2
+variables:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8

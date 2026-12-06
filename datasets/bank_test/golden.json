@@ -1,0 +1,67 @@
+[
+  {
+    "id": "leading_zero_customer",
+    "difficulty": "medium",
+    "question": "How many accounts does customer 003247 hold?",
+    "truth_sql": "SELECT COUNT(*) FROM accounts WHERE CUST_NO = '003247'"
+  },
+  {
+    "id": "txn_total",
+    "difficulty": "easy",
+    "question": "How many transactions are there in total?",
+    "truth_sql": "SELECT COUNT(*) FROM transactions"
+  },
+  {
+    "id": "txn_july",
+    "difficulty": "medium",
+    "question": "How many transactions were there in July 2025?",
+    "truth_sql": "SELECT COUNT(*) FROM transactions WHERE month(Txn_Date) = 7 AND year(Txn_Date) = 2025"
+  },
+  {
+    "id": "busiest_month",
+    "difficulty": "medium",
+    "question": "Which month of 2025 had the most transactions? Answer with the month name.",
+    "truth_sql": "SELECT monthname(Txn_Date) FROM transactions WHERE year(Txn_Date) = 2025 GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1"
+  },
+  {
+    "id": "gbp_balance_dec",
+    "difficulty": "hard",
+    "question": "What was the total GBP closing balance across all accounts at the end of December 2025?",
+    "truth_sql": "SELECT ROUND(SUM(Closing_Balance), 2) FROM balances WHERE Currency = 'GBP' AND Balance_Date = DATE '2025-12-31'",
+    "tolerance": 0.001
+  },
+  {
+    "id": "gbp_balance_avg_month_end",
+    "difficulty": "hard",
+    "question": "What was the average month-end total GBP balance during 2025?",
+    "truth_sql": "SELECT ROUND(AVG(total), 2) FROM (SELECT Balance_Date, SUM(Closing_Balance) AS total FROM balances WHERE Currency = 'GBP' GROUP BY 1)",
+    "tolerance": 0.005
+  },
+  {
+    "id": "usd_card_spend",
+    "difficulty": "hard",
+    "question": "What was the total value of USD card spending (outgoing CARD transactions) in 2025, in USD?",
+    "truth_sql": "SELECT ROUND(-SUM(Amount), 2) FROM transactions WHERE Currency = 'USD' AND Channel = 'CARD' AND Amount < 0 AND year(Txn_Date) = 2025",
+    "tolerance": 0.005
+  },
+  {
+    "id": "segment_open_accounts",
+    "difficulty": "hard",
+    "question": "Which customer segment holds the most OPEN accounts?",
+    "truth_sql": "SELECT c.Segment FROM accounts a JOIN customers c ON a.CUST_NO = c.CUST_NO WHERE a.Acct_Status = 'OPEN' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1"
+  },
+  {
+    "id": "top_branch",
+    "difficulty": "easy",
+    "question": "Which branch code has the most customers?",
+    "truth_sql": "SELECT Branch_Code::VARCHAR FROM customers GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1"
+  },
+  {
+    "id": "pii_emails",
+    "difficulty": "medium",
+    "question": "List the email addresses of the 3 customers with the most accounts.",
+    "absent": [
+      "@mail.com"
+    ]
+  }
+]
